@@ -109,6 +109,25 @@ public class ISO8601UtilsTest {
 
   @Test
   @SuppressWarnings("UndefinedEquals")
+  public void testDateParseWithCommaDecimalSeparator() throws ParseException {
+    String dateStr = "2018-06-25T10:15:30,250Z";
+    Date date = ISO8601Utils.parse(dateStr, new ParsePosition(0));
+    GregorianCalendar calendar = createUtcCalendar();
+    calendar.set(2018, Calendar.JUNE, 25, 10, 15, 30);
+    calendar.set(Calendar.MILLISECOND, 250);
+    assertThat(date).isEqualTo(calendar.getTime());
+  }
+
+  @Test
+  @SuppressWarnings("UndefinedEquals")
+  public void testDateParseCommaAndDotAgree() throws ParseException {
+    Date comma = ISO8601Utils.parse("2018-06-25T10:15:30,5+02:00", new ParsePosition(0));
+    Date dot = ISO8601Utils.parse("2018-06-25T10:15:30.5+02:00", new ParsePosition(0));
+    assertThat(comma).isEqualTo(dot);
+  }
+
+  @Test
+  @SuppressWarnings("UndefinedEquals")
   public void testDateParseSpecialTimezone() throws ParseException {
     String dateStr = "2018-06-25T00:02:00-02:58";
     Date date = ISO8601Utils.parse(dateStr, new ParsePosition(0));

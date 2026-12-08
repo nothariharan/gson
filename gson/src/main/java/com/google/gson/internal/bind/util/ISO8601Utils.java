@@ -203,12 +203,13 @@ public final class ISO8601Utils {
             if (seconds > 59 && seconds < 63) {
               seconds = 59; // truncate up to 3 leap seconds
             }
-            // milliseconds can be optional in the format
-            if (checkOffset(date, offset, '.')) {
+            // milliseconds can be optional in the format; ISO 8601 allows
+            // either '.' or ',' as the decimal sign
+            if (checkOffset(date, offset, '.') || checkOffset(date, offset, ',')) {
               offset += 1;
               int endOffset = indexOfNonDigit(date, offset + 1); // assume at least one digit
               int parseEndOffset = Math.min(endOffset, offset + 3); // parse up to 3 digits
-              int fraction = parseInt(date, offset, parseEndOffset);
+              int fraction = parseInt(date, offset, endOffset);
               // compensate for "missing" digits
               switch (parseEndOffset - offset) { // number of digits parsed
                 case 2:
