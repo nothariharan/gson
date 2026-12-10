@@ -191,8 +191,8 @@ public class JsonWriter implements Closeable, Flushable {
     REPLACEMENT_CHARS['\r'] = "\\r";
     REPLACEMENT_CHARS['\f'] = "\\f";
     HTML_SAFE_REPLACEMENT_CHARS = REPLACEMENT_CHARS.clone();
-    HTML_SAFE_REPLACEMENT_CHARS['<'] = "\\u003c";
-    HTML_SAFE_REPLACEMENT_CHARS['>'] = "\\u003e";
+    // '<' and '>' cannot start markup inside a quoted JSON string value, so only
+    // the characters that can end an HTML attribute or entity need escaping.
     HTML_SAFE_REPLACEMENT_CHARS['&'] = "\\u0026";
     HTML_SAFE_REPLACEMENT_CHARS['='] = "\\u003d";
     HTML_SAFE_REPLACEMENT_CHARS['\''] = "\\u0027";
