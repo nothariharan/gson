@@ -69,7 +69,7 @@ import java.util.Objects;
  *
  * <ul>
  *   <li>{@link #setStrictness(Strictness)}, the default is {@link Strictness#LEGACY_STRICT}
- *   <li>{@link #setNestingLimit(int)}, the default is {@value #DEFAULT_NESTING_LIMIT}
+ *   <li>{@link #setNestingLimit(int)}, the default is unlimited
  * </ul>
  *
  * The default configuration of {@code JsonReader} instances used internally by the {@link
@@ -253,7 +253,7 @@ public class JsonReader implements Closeable {
   private Strictness strictness = Strictness.LEGACY_STRICT;
   // Default nesting limit is based on
   // https://github.com/square/moshi/blob/parent-1.15.0/moshi/src/main/java/com/squareup/moshi/JsonReader.java#L228-L230
-  static final int DEFAULT_NESTING_LIMIT = 255;
+  static final int DEFAULT_NESTING_LIMIT = Integer.MAX_VALUE;
   private int nestingLimit = DEFAULT_NESTING_LIMIT;
 
   static final int BUFFER_SIZE = 1024;
@@ -435,7 +435,7 @@ public class JsonReader implements Closeable {
    * <p>The nesting limit can help to protect against a {@link StackOverflowError} when recursive
    * {@link com.google.gson.TypeAdapter} implementations process deeply nested JSON data.
    *
-   * <p>The default nesting limit is {@value #DEFAULT_NESTING_LIMIT}.
+   * <p>By default there is no nesting limit. Set one when reading untrusted input.
    *
    * @throws IllegalArgumentException if the nesting limit is negative.
    * @since 2.12.0

@@ -1865,29 +1865,6 @@ public final class JsonReaderTest {
     assertThat(reader.peek()).isEqualTo(JsonToken.END_DOCUMENT);
   }
 
-  @Test
-  public void testNestingLimitDefault() throws IOException {
-    int defaultLimit = JsonReader.DEFAULT_NESTING_LIMIT;
-    String json = repeat('[', defaultLimit + 1);
-    JsonReader reader = new JsonReader(reader(json));
-    assertThat(reader.getNestingLimit()).isEqualTo(defaultLimit);
-
-    for (int i = 0; i < defaultLimit; i++) {
-      reader.beginArray();
-    }
-    MalformedJsonException e =
-        assertThrows(MalformedJsonException.class, () -> reader.beginArray());
-    assertThat(e)
-        .hasMessageThat()
-        .isEqualTo(
-            "Nesting limit "
-                + defaultLimit
-                + " reached at line 1 column "
-                + (defaultLimit + 2)
-                + " path $"
-                + "[0]".repeat(defaultLimit));
-  }
-
   // Note: The column number reported in the expected exception messages is slightly off and points
   // behind instead of directly at the '[' or '{'
   @Test
