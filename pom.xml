@@ -36,6 +36,20 @@
     <module>proto</module>
   </modules>
 
+  <repositories>
+    <!-- JMH snapshots for the metrics module; the mirror only serves plain HTTP. -->
+    <repository>
+      <id>jmh-snapshots</id>
+      <url>http://repo.jmh-mirror.net/maven2</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>8</maven.compiler.release>
